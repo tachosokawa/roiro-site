@@ -982,3 +982,7 @@
       .partner-logo { border-radius: 12px; }
       .partner-name { font-size: 11px; }
     }
+    /* 次回のラベルは塗りつぶして目立たせる */
+    .event-status.is-next { background: var(--hi); border-color: var(--hi); color: #fff !important; padding: 3px 14px; font-size: 12px !important; letter-spacing: 0.08em; }
+    /* 正方形に近いロゴは枠いっぱいまで大きく */
+    .partner-logo img.is-square { height: 88%; width: 88%; }

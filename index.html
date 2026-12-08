@@ -258,23 +258,23 @@
 </section>
 
 <!-- EVENT
-     カードはリンクなし。新しいイベントが決まったら、いちばん古いカードを外して次の回を足す（3枚を保つ）。 -->
+     カードはリンクなし。新しいイベントが決まったら、いちばん古いカード（右端）を外し、次の回を左端に足す（3枚を保つ・新しい回が左）。 -->
 <section class="section-event" id="event">
   <div class="sec-inner">
     <h2 class="section-title">EVENT</h2>
     <div class="speech-bubble"><div class="speech-bubble-wrap"><svg width="316" height="106" viewBox="0 0 316 106"><use href="#bubble"/></svg><span class="speech-bubble-text">少しずつ、火が灯っていく。</span></div></div>
     <div class="event-cards">
       <div class="event-card">
-        <div class="event-card-img"><img src="img/event/event01.webp" alt="" loading="lazy" width="800" height="1000"></div>
-        <div class="event-card-body"><span class="event-status">開催済み</span><span class="event-date">2026/11/14(土)・15(日)</span><h3>第1回イベント</h3><p class="event-desc">築炉体験、倉庫の壁塗り、テーブルの脚づくりなど。2日間で約300名にご来場いただきました。</p></div>
-      </div>
-      <div class="event-card">
-        <div class="event-card-img"><img src="img/ill_tsukuruhito.svg" alt="" class="event-card-illust" loading="lazy"></div>
-        <div class="event-card-body"><span class="event-status">次回</span><span class="event-date">2026/12/12(土)・13(日)</span><h3>第2回イベント</h3><p class="event-desc">ベンチづくりのワークショップを予定しています。詳しくはInstagramでお知らせします。</p></div>
-      </div>
-      <div class="event-card">
         <div class="event-card-img"><img src="img/ill_moriageru.svg" alt="" class="event-card-illust" loading="lazy"></div>
         <div class="event-card-body"><span class="event-status">予定</span><span class="event-date">2027/1/16(土)・17(日)</span><h3>第3回イベント</h3><p class="event-desc">内容は決まり次第、Instagramでお知らせします。</p></div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-img"><img src="img/event/event02.webp" alt="" width="800" height="1000" loading="lazy"></div>
+        <div class="event-card-body"><span class="event-status is-next">次回</span><span class="event-date">2026/12/12(土)・13(日)</span><h3>第2回イベント</h3><p class="event-desc">これからのROIROについて話し合う座談会、コーヒーのワークショップ、ミニボックスづくりを予定しています。詳しくはInstagramでお知らせします。</p></div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-img"><img src="img/event/event01.webp" alt="" loading="lazy" width="800" height="1000"></div>
+        <div class="event-card-body"><span class="event-status">開催済み</span><span class="event-date">2026/11/14(土)・15(日)</span><h3>第1回イベント</h3><p class="event-desc">築炉体験、倉庫の壁塗り、テーブルの脚づくりなど。2日間で約300名にご来場いただきました。</p></div>
       </div>
     </div>
     <div class="btn-center mt-64">
@@ -292,12 +292,12 @@
     <div class="speech-bubble"><div class="speech-bubble-wrap"><svg width="316" height="106" viewBox="0 0 316 106"><use href="#bubble"/></svg><span class="speech-bubble-text">一緒に場を育てる人たち</span></div></div>
     <ul class="partner-grid" data-limit="18">
       <li class="partner-card">
-        <div class="partner-logo"><img src="img/partners/whatnot.webp" alt="WHATNOT HARDWEAR STORE" loading="lazy"></div>
-        <p class="partner-name">WHATNOT HARDWEAR STORE</p>
-      </li>
-      <li class="partner-card">
         <div class="partner-logo"><img src="img/partners/kurosawa-kawaraten.webp" alt="kurosawa kawara-ten" loading="lazy"></div>
         <p class="partner-name">kurosawa kawara-ten</p>
+      </li>
+      <li class="partner-card">
+        <div class="partner-logo"><img src="img/partners/whatnot.webp" alt="WHATNOT HARDWEAR STORE" loading="lazy"></div>
+        <p class="partner-name">WHATNOT HARDWEAR STORE</p>
       </li>
       <li class="partner-card">
         <div class="partner-logo"><img src="img/partners/tatsumi-club.webp" alt="ベーカリー＆カフェ 辰巳倶楽部" loading="lazy"></div>
@@ -310,6 +310,10 @@
       <li class="partner-card">
         <div class="partner-logo"><img src="img/partners/okada-brick.webp" alt="岡田煉瓦製造所" loading="lazy"></div>
         <p class="partner-name">岡田煉瓦製造所</p>
+      </li>
+      <li class="partner-card">
+        <div class="partner-logo"><img src="img/partners/shinoda-coffee.webp" alt="shinoda coffee workshops" loading="lazy" class="is-square"></div>
+        <p class="partner-name">shinoda coffee workshops</p>
       </li>
     </ul>
   </div>
