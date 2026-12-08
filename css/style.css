@@ -971,8 +971,8 @@
     .partner-more { margin-top: 40px; }
 
     /* INFORMATION：リンクのないカードはクリック表示にしない */
-    .info-card { cursor: default; }
-    .info-card:hover { background: #fff; }
+    div.info-card { cursor: default; }
+    div.info-card:hover { background: #fff; }
 
     @media (min-width: 769px) and (max-width: 1024px) {
       .partner-grid { --cols: 4; }
