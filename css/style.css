@@ -990,6 +990,7 @@
     .partner-link { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--sumi); }
     .partner-link .partner-logo { transition: background-color 0.25s ease, transform 0.25s ease; }
     a.partner-link:hover .partner-logo { background: var(--hai); transform: translateY(-3px); }
-    .partner-logo { position: relative; }
-    .partner-ext { position: absolute; right: 9px; top: 9px; color: var(--sumi); opacity: 0.55; }
-    a.partner-link:hover .partner-ext { opacity: 1; }
+    /* INFORMATION：件数が3件未満でも横幅いっぱいに並べる */
+    .info-cards { display: flex; }
+    .info-cards .info-card { flex: 1 1 0; min-width: 0; }
+    @media (max-width: 768px) { .info-cards { flex-direction: column; } }
