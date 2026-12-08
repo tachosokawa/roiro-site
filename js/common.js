@@ -63,6 +63,7 @@
     ".how-cards",
     ".event-cards",
     ".together-cards",
+    ".partner-grid",
     ".info-cards",
     ".contact-cards",
     ".founders-cards",

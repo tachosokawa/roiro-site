@@ -160,3 +160,27 @@
     mq.addEventListener ? mq.addEventListener("change", apply) : mq.addListener(apply);
   });
 })();
+
+// ── 4. TOGETHER WITH：上限（data-limit）を超えた分は「すべて見る」で開く ──
+(function () {
+  document.querySelectorAll(".partner-grid[data-limit]").forEach((grid) => {
+    const limit = parseInt(grid.dataset.limit, 10) || 18;
+    const items = Array.from(grid.children);
+    if (items.length <= limit) return;
+    items.slice(limit).forEach((li) => li.classList.add("is-overflow"));
+    const wrap = document.createElement("div");
+    wrap.className = "btn-center partner-more";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn";
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = "すべて見る（" + items.length + "件）";
+    btn.addEventListener("click", () => {
+      const open = grid.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "閉じる" : "すべて見る（" + items.length + "件）";
+    });
+    wrap.appendChild(btn);
+    grid.after(wrap);
+  });
+})();
