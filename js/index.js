@@ -75,8 +75,9 @@
         track.insertBefore(cl, track.firstChild); clones.push(cl);
       }
       originals.forEach((c) => { const cl = c.cloneNode(true); markClone(cl); track.appendChild(cl); clones.push(cl); });
-      // 初期表示：1枚目を中央に（左に最終カード・右に2枚目が少し覗く）
-      track.scrollLeft = centerTarget(originals[0]);
+      // 初期表示：「次回」のカード（.is-next を含むもの）があればそれを、なければ1枚目を中央に
+      const startCard = originals.find((c) => c.querySelector(".is-next")) || originals[0];
+      track.scrollLeft = centerTarget(startCard);
     }
     function removeClones() {
       clones.forEach((c) => c.remove());
