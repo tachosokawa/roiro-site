@@ -979,7 +979,7 @@
     .partner-grid.is-open .partner-card.is-overflow { display: flex; }
     .partner-logo {
       width: 100%; aspect-ratio: 3 / 2; background: #fff;
-      border: 2px solid var(--sumi); border-radius: 16px;
+      border: 2px solid var(--sumi); border-radius: 0;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .partner-logo img { width: 74%; height: 64%; object-fit: contain; }
@@ -995,7 +995,6 @@
     }
     @media (max-width: 768px) {
       .partner-grid { --base: 3; --cols: 3; --gap-x: 10px; row-gap: 18px; margin-top: 28px; }
-      .partner-logo { border-radius: 12px; }
       .partner-name { font-size: 11px; }
     }
     /* 次回のラベルは塗りつぶして目立たせる */
