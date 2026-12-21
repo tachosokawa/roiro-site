@@ -180,8 +180,23 @@
       const open = grid.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", String(open));
       btn.textContent = open ? "閉じる" : "すべて見る（" + items.length + "件）";
+      balancePartners();
     });
     wrap.appendChild(btn);
     grid.after(wrap);
   });
 })();
+
+// ── 5. TOGETHER WITH：段が分かれるときは各段の数をそろえる（例：7件なら4件＋3件） ──
+function balancePartners() {
+  document.querySelectorAll(".partner-grid").forEach((grid) => {
+    grid.style.removeProperty("--cols");
+    const base = parseInt(getComputedStyle(grid).getPropertyValue("--base"), 10) || 6;
+    const n = Array.from(grid.children).filter((li) => li.offsetParent !== null).length;
+    if (!n) return;
+    const rows = Math.ceil(n / base);
+    grid.style.setProperty("--cols", String(Math.ceil(n / rows)));
+  });
+}
+balancePartners();
+window.addEventListener("resize", balancePartners);

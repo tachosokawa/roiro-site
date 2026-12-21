@@ -964,9 +964,12 @@
 
     /* ════ TOGETHER WITH（ロゴ＋名前） ════ */
     .partner-grid {
-      --cols: 6; --gap-x: 16px;
+      --base: 6; --cols: 6; --gap-x: 16px;
       list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
       gap: 24px var(--gap-x); margin-top: 40px;
+      /* 1段に並べる数（--cols）を減らしても、カード1枚の大きさは基準（--base）のまま */
+      width: calc((100% + var(--gap-x)) * var(--cols) / var(--base) - var(--gap-x));
+      max-width: 100%; margin-left: auto; margin-right: auto;
     }
     .partner-card {
       width: calc((100% - (var(--cols) - 1) * var(--gap-x)) / var(--cols));
@@ -988,10 +991,10 @@
     div.info-card:hover { background: #fff; }
 
     @media (min-width: 769px) and (max-width: 1024px) {
-      .partner-grid { --cols: 4; }
+      .partner-grid { --base: 4; --cols: 4; }
     }
     @media (max-width: 768px) {
-      .partner-grid { --cols: 3; --gap-x: 10px; row-gap: 18px; margin-top: 28px; }
+      .partner-grid { --base: 3; --cols: 3; --gap-x: 10px; row-gap: 18px; margin-top: 28px; }
       .partner-logo { border-radius: 12px; }
       .partner-name { font-size: 11px; }
     }
