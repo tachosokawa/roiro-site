@@ -200,3 +200,28 @@ function balancePartners() {
 }
 balancePartners();
 window.addEventListener("resize", balancePartners);
+
+// ── 6. INFORMATION：上限（data-limit）を超えた分は「すべて見る」で開く ──
+(function () {
+  document.querySelectorAll(".info-cards[data-limit]").forEach((list) => {
+    const limit = parseInt(list.dataset.limit, 10) || 3;
+    const items = Array.from(list.children);
+    if (items.length <= limit) return;
+    items.slice(limit).forEach((el) => el.classList.add("is-overflow"));
+    const wrap = document.createElement("div");
+    wrap.className = "btn-center info-more";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn";
+    btn.setAttribute("aria-expanded", "false");
+    const label = "すべて見る（" + items.length + "件）";
+    btn.textContent = label;
+    btn.addEventListener("click", () => {
+      const open = list.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "閉じる" : label;
+    });
+    wrap.appendChild(btn);
+    list.after(wrap);
+  });
+})();

@@ -1012,3 +1012,19 @@
       .info-cards { flex-direction: column; }
       .info-cards .info-card { flex: none; }
     }
+
+    /* ════ INFORMATION：4件目以降は「すべて見る」で開く ════ */
+    .info-cards .info-card.is-overflow { display: none; }
+    .info-cards.is-open .info-card.is-overflow { display: flex; }
+    .info-more { margin-top: 40px; }
+    @media (min-width: 769px) {
+      /* 閉じているときは3件目が右端 */
+      .info-cards:not(.is-open) .info-card:nth-child(3) { border-right: none; }
+      /* 開いたら3列で折り返す。線は各カードの右と下に引く */
+      .info-cards.is-open { display: grid; grid-template-columns: repeat(3, 1fr); border-right: none; border-bottom: none; }
+      .info-cards.is-open .info-card { border-right: 2px solid var(--sumi); border-bottom: 2px solid var(--sumi); }
+    }
+    @media (max-width: 768px) {
+      .info-cards:not(.is-open) .info-card:nth-child(3) { border-bottom: none; }
+      .info-more { margin-top: 28px; }
+    }
